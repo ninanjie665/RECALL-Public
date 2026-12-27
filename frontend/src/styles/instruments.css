@@ -1,0 +1,868 @@
+/* Shared marks use the existing RE:CALL palette. Keep ornaments outside text. */
+.ef {
+  --hatch: repeating-linear-gradient(
+    -58deg,
+    currentColor 0 2px,
+    transparent 2px 5px
+  );
+  --cross:
+    linear-gradient(currentColor, currentColor) center/100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center/1px 100% no-repeat;
+}
+.ef :is(.home-title, .login .visual, .courses .course) {
+  position: relative;
+  isolation: isolate;
+}
+/* Keep the kit's fixed map above the white canvas and behind page content. */
+main.wrap.ef-contours {
+  isolation: isolate;
+}
+.ef .exam-page > .row:first-child {
+  background: var(--ef-paper);
+}
+.ef .course-actions {
+  gap: 14px;
+}
+.ef .course-actions::before {
+  content: '';
+  height: 9px;
+  flex: 1;
+  order: 1;
+  background: var(--hatch);
+  color: #bec2b6;
+  mask:
+    linear-gradient(to right, #000 0 36px, transparent 36px),
+    linear-gradient(black, black) right center/calc(100% - 44px) 1px no-repeat;
+}
+.ef .course-actions button {
+  order: 2;
+}
+.ef .login .visual::after {
+  content: '';
+  width: 13px;
+  height: 13px;
+  position: absolute;
+  right: 18px;
+  top: 19%;
+  background: var(--cross);
+  color: #828877;
+  pointer-events: none;
+}
+.ef .courses .course .caption small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ef .courses .course .caption small::after {
+  content: '';
+  width: 36px;
+  height: 8px;
+  background: var(--hatch);
+  opacity: 0.35;
+}
+.ef .courses .course:first-child {
+  border-top-color: var(--ef-ink);
+}
+.ef .home-title .metric strong,
+.ef .courses .serial {
+  font-variant-numeric: tabular-nums;
+}
+.ef .home-title .metric small::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  margin: 0 6px 2px 0;
+}
+.ef :is(.study .directory, .reader .directory, .exam-page aside) {
+  border-top: 3px solid var(--ef-ink);
+}
+.ef .study .directory > small,
+.ef .reply-id,
+.ef .chapter-id,
+.ef .instrument-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 800 11px/1.25 var(--ef-font-ui);
+  font-stretch: 125%;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+.ef .study .directory > small::after,
+.ef .chapter-id::after,
+.ef .reply-id::after,
+.ef .assistant header > .row:first-child > b::after {
+  content: '';
+  height: 9px;
+  background: var(--hatch);
+  flex: 1;
+  max-width: 48px;
+  color: #bcc0b4;
+  margin-left: auto;
+}
+.ef .study .directory .chapter-label {
+  padding-left: 10px;
+  background: linear-gradient(var(--ef-ink), var(--ef-ink)) left center/3px 13px
+    no-repeat;
+}
+.ef .article .question-meta {
+  display: grid;
+  gap: 7px;
+}
+.ef .instrument-caption::before,
+.ef .chapter-id small::before,
+.ef .reading-body h3::before,
+.ef .reply-id::before,
+.ef .exam-page aside h2::before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 12px;
+  background: var(--hatch);
+  color: var(--ef-ink);
+}
+.ef .instrument-caption strong {
+  font-size: 25px;
+  background: var(--ef-ink);
+  color: var(--ef-paper);
+  padding: 3px 9px;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+.ef .instrument-caption > span:not(.ef-state) {
+  color: var(--ef-ink-2);
+}
+.ef .instrument-caption .ef-state {
+  margin-left: auto;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.ef .question-meta .chapter-caption {
+  font: 600 13px/1.4 var(--ef-font-ui);
+  color: var(--ef-ink-2);
+  overflow-wrap: anywhere;
+}
+.ef .question-meta .meter-track {
+  height: 4px;
+}
+.ef .article .options .line > b {
+  flex: 0 0 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #e6e9df;
+  color: var(--ef-ink);
+  clip-path: var(--cut);
+  font: 800 16px/1 var(--ef-font-ui);
+  font-stretch: 120%;
+}
+.ef .article .options .line.is-current > b {
+  background: var(--ef-signal);
+}
+.ef .article .options .line.correct > b {
+  background: #345c2a;
+  color: white;
+}
+.ef .article .options .line.incorrect > b {
+  background: #913d29;
+  color: white;
+}
+.ef .article .options button:disabled > b {
+  clip-path: none;
+}
+.ef .article .options button:focus-visible {
+  outline: 2px solid var(--ef-ink);
+  outline-offset: -2px;
+}
+.ef .question-pane .nav-buttons {
+  border-top: 1px solid #acb0a4;
+}
+.ef .nav-buttons > b {
+  font: 750 14px var(--ef-font-ui);
+  font-stretch: 120%;
+  letter-spacing: 0.08em;
+}
+.ef .nav-buttons > b::before,
+.ef .nav-buttons > b::after {
+  content: '';
+  display: inline-block;
+  height: 9px;
+  width: 18px;
+  background: var(--hatch);
+  color: #aeb4a4;
+  margin-inline: 10px;
+}
+.ef .exam-page .exam-count {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  width: clamp(100px, 20vw, 250px);
+}
+.ef .exam-count .meter-track {
+  margin-top: 4px;
+}
+.ef .exam-page .clock-digits {
+  background: var(--ef-ink);
+  color: white;
+  padding: 3px 12px;
+  font: 750 23px/1.2 var(--ef-font-ui);
+  letter-spacing: 0.04em;
+  font-stretch: 112%;
+  min-width: 4em;
+  text-align: center;
+}
+.ef .exam-page .clock-digits.urgent {
+  background: var(--ef-signal);
+  color: var(--ef-ink);
+}
+.ef .exam-page aside h2::before,
+.ef .reading-body h3::before,
+.ef .chapter-id small::before {
+  margin-right: 9px;
+}
+.ef .exam-page .results > .legend {
+  padding-block: 10px;
+  border-block: 1px solid var(--ef-rule);
+}
+.ef .chapter-id strong {
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.4px var(--ef-ink);
+}
+.ef .chapter-id small {
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+.ef .reading-body .attribution,
+.ef .code-sample > .row {
+  padding: 7px 12px;
+  background: #eff1ea;
+  color: #505448;
+  border-left: 3px solid #878e7b;
+  font: 500 14px/1.55 var(--ef-font-ui);
+  overflow-wrap: anywhere;
+}
+.ef .reading-body h3 .page-ref {
+  display: inline-block;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+}
+.ef .reading-body .original-definition {
+  padding-left: 16px;
+  border-left: 3px solid var(--ef-ink);
+}
+.ef .reading-body table th {
+  color: var(--ef-paper);
+  background: var(--ef-ink);
+  border-color: #62665d;
+}
+.ef .reading-body .code-sample {
+  margin-block: 16px;
+  min-width: 0;
+}
+.ef .code-sample pre {
+  margin: 0;
+}
+.ef .assistant .panel header > .row:first-child > b {
+  flex: 1;
+  gap: 8px;
+  line-height: 1.2;
+}
+.ef .assistant header .ai-tag {
+  font: 800 10px/1.25 var(--ef-font-ui);
+  letter-spacing: 0.16em;
+  font-stretch: 125%;
+  display: block;
+  color: var(--ef-ink-2);
+  margin: 0 0 2px;
+}
+.ef .assistant .context {
+  border-left: 3px solid var(--ef-ink);
+  padding-left: 8px;
+}
+.ef .assistant .context::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--ef-ink);
+  transform: rotate(45deg);
+  margin: 0 9px 2px 2px;
+}
+.ef .assistant .turn .reply {
+  width: 100%;
+  border-top: 1px solid var(--ef-rule);
+}
+.ef .assistant .reply-id {
+  font-size: 10px;
+  padding: 1px 0 5px;
+  gap: 6px;
+}
+.ef .assistant .reply-id span {
+  color: var(--ef-ink-2);
+}
+.ef .assistant .reply > .row {
+  border-top: 1px solid #e6e9e1;
+  margin-top: 9px;
+}
+.ef .assistant .actions .ef-chip {
+  clip-path: var(--cut);
+}
+.ef .assistant .grip i {
+  height: 5px;
+  width: 54px;
+  background: linear-gradient(
+    90deg,
+    #848a7d 0 30%,
+    transparent 30% 36%,
+    #848a7d 36% 64%,
+    transparent 64% 70%,
+    #848a7d 70%
+  );
+}
+.ef .assistant .ai-processing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.ef .ai-processing::before {
+  content: '';
+  width: 38px;
+  height: 9px;
+  background: var(--hatch);
+}
+
+@media (max-width: 760px) {
+  .ef .chapter-id strong {
+    font-size: 34px;
+  }
+  .ef .courses .course .caption small::after,
+  .ef .nav-buttons > b::before,
+  .ef .nav-buttons > b::after {
+    display: none;
+  }
+  .ef .instrument-caption {
+    gap: 5px;
+    font-size: 10px;
+    letter-spacing: 0.05em;
+  }
+  .ef .instrument-caption strong {
+    font-size: 19px;
+  }
+  .ef .article .question-meta {
+    gap: 5px;
+  }
+  .ef .article .options .line > b {
+    height: 26px;
+    flex-basis: 26px;
+    font-size: 14px;
+  }
+  .ef .exam-page .exam-count {
+    width: auto;
+  }
+  .ef .exam-page .score.clock-digits {
+    font-size: 18px;
+    min-width: 0;
+    padding: 4px 7px;
+  }
+}
+@media (max-height: 540px), (max-width: 353px) {
+  .ef .assistant header .ai-tag,
+  .ef .assistant header > .row:first-child > b::after {
+    display: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ef .article .options button:enabled:hover > b {
+    background: var(--ef-ink);
+    color: white;
+  }
+  .ef .assistant .reply .ef-chip:hover {
+    background: var(--ef-chip);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ef .courses :is(.module-cover, .module-middle) {
+    transition: transform 0.22s var(--ef-snap);
+  }
+  .ef .courses .course:is(:hover, :focus-visible) .module-cover {
+    transform: translateY(-16px);
+  }
+  .ef .courses .course:is(:hover, :focus-visible) .module-middle {
+    transform: translateY(-7px);
+  }
+  .ef .question-pane .stem {
+    animation: recall-stem 0.14s var(--ef-snap);
+  }
+  .ef .assistant[open] .panel {
+    animation: recall-stem 0.16s var(--ef-snap);
+  }
+  .ef .assistant.sheet[open] .panel {
+    animation: recall-sheet 0.18s var(--ef-snap);
+  }
+  .ef .ai-processing::before {
+    animation: recall-pulse 0.7s steps(5, end) infinite alternate;
+  }
+  .ef :is(.ef-btn, .ef-chip):enabled:active {
+    transform: translateY(1px);
+  }
+  .ef .article .options .line > b {
+    transition: background-color 0.12s ease-out;
+  }
+}
+@keyframes recall-pulse {
+  from {
+    clip-path: inset(0 78% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes recall-stem {
+  from {
+    opacity: 0.5;
+    translate: 6px 0;
+  }
+}
+@keyframes recall-sheet {
+  from {
+    opacity: 0.6;
+    translate: 0 26px;
+  }
+}
+
+.ef .study .article .options .line {
+  padding-block: 12px;
+}
+.ef .study.workbench .article {
+  gap: 12px;
+}
+.ef .study .instrument-caption {
+  display: contents;
+}
+.ef .study .question-meta {
+  align-items: center;
+  grid-template-columns: 14px auto auto auto minmax(0, 1fr) auto;
+  column-gap: 7px;
+}
+.ef .study .instrument-caption .ef-state {
+  grid-column: 6;
+  grid-row: 1;
+}
+.ef .study .chapter-caption {
+  grid-column: 5;
+  grid-row: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+  padding-right: 5px;
+}
+.ef .study .question-meta .meter-track {
+  grid-column: 1/-1;
+}
+.ef .study .question-meta + .row {
+  gap: 6px;
+}
+.ef .study .question-meta + .row > .row {
+  gap: 6px;
+}
+@media (max-width: 760px) {
+  .ef .study.workbench .article {
+    gap: 9px;
+  }
+  .ef .study .question-meta + .row :is(.ef-btn, .ef-chip) {
+    padding-inline: 10px;
+  }
+  .ef .study .question-meta {
+    column-gap: 5px;
+  }
+  .ef .study .article .options .line {
+    padding-block: 10px;
+  }
+  .ef .study .chapter-caption {
+    font-size: 12px;
+  }
+}
+@media (max-width: 500px) {
+  .ef .study .instrument-caption > span:first-child {
+    font-size: 0;
+  }
+  .ef .study .instrument-caption > span:first-child::after {
+    content: 'Q';
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  .ef .study .question-meta + .row :is(.ef-btn, .ef-chip) {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  .ef .study .question-meta + .row svg {
+    display: none;
+  }
+}
+
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .ef .courses .course {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
+    .ef .courses .course .device {
+      align-self: center;
+    }
+    .ef .courses .course .caption {
+      display: flex;
+      flex-direction: column;
+      align-items: start;
+    }
+    .ef .courses .course .caption .course-data {
+      margin-top: auto;
+    }
+  }
+  .ef .courses .caption h2 {
+    text-wrap: balance;
+  }
+}
+.ef .admin-desk .tools::after {
+  content: '';
+  margin-left: auto;
+  background: var(--hatch);
+  color: #757970;
+  height: 14px;
+  flex: 1 1 0;
+  max-width: 90px;
+}
+.ef .admin-desk .course-row {
+  border-left: 3px solid var(--ef-ink);
+}
+.ef .admin-desk .course-row .grow {
+  min-width: min(100%, 190px);
+  overflow-wrap: anywhere;
+}
+.ef .admin-desk .course-row small {
+  font-variant-numeric: tabular-nums;
+}
+.ef .login form:before {
+  background: linear-gradient(
+    to right,
+    var(--ef-ink) 75%,
+    var(--ef-signal) 75%
+  );
+}
+
+/* The same alignment marks connect the course rack, index and assistant. */
+.ef .mast {
+  box-shadow: inset 0 -1px #cacdc4;
+}
+.ef .mast .bar nav a.here {
+  box-shadow: inset 0 -3px var(--ef-ink);
+}
+@media (min-width: 761px) {
+  .ef .mast .account summary::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--ef-ink);
+    box-shadow: 0 0 0 3px var(--ef-signal);
+    margin-right: 3px;
+  }
+}
+.ef .home-title > div:first-child > small,
+.ef .login form small:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ef-ink);
+}
+.ef .home-title > div:first-child > small::before,
+.ef .login form small:first-child::before {
+  content: '';
+  height: 11px;
+  width: 24px;
+  background: var(--ef-ink);
+  border-left: 7px solid var(--ef-signal);
+}
+.ef .home-title .metric small::before {
+  width: 9px;
+  height: 3px;
+}
+.ef .courses .course {
+  background-color: #f4f5ef;
+  background-image:
+    linear-gradient(90deg, var(--ef-rule) 1px, transparent 1px),
+    linear-gradient(-90deg, var(--ef-rule) 1px, transparent 1px);
+}
+.ef .courses .course:first-child {
+  background-color: #e8ebdf;
+}
+.ef .courses .course::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto auto;
+  background: var(--hatch);
+  color: #979d8c;
+  width: 64px;
+  height: 9px;
+  pointer-events: none;
+}
+.ef .courses .course .assembly-guides {
+  color: #777f6f;
+}
+.ef .courses .course .caption small {
+  font-size: 12px;
+  color: var(--ef-ink);
+}
+.ef .courses .course .caption small::after {
+  background: var(--ef-ink);
+  width: 20px;
+  height: 2px;
+}
+@media (min-width: 761px) {
+  .ef .courses .course .caption::before {
+    content: '';
+    position: absolute;
+    width: 32px;
+    height: 4px;
+    background: var(--ef-ink);
+    top: -2px;
+    left: 0;
+  }
+  .ef .courses .course .meta {
+    padding-top: 4px;
+  }
+}
+.ef .course .rail.chapters .section-no {
+  font: 750 11px/1 var(--ef-font-ui);
+  color: #686c63;
+  letter-spacing: 0.06em;
+  font-stretch: 120%;
+}
+@media (max-width: 980px) {
+  .ef .course .rail.chapters .section-no {
+    display: none;
+  }
+}
+.ef .study .directory .index-title,
+.ef .reader .directory .index-title,
+.ef .exam-page aside .index-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ef-ink);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.09em;
+  margin: 0 0 5px;
+}
+.ef .index-title b {
+  font-size: 14px;
+  font-stretch: 115%;
+  color: white;
+  background: var(--ef-ink);
+  padding: 3px 8px;
+  line-height: 1.2;
+}
+.ef .reader .directory .index-title::after,
+.ef .exam-page aside .index-title::after {
+  content: '';
+  height: 9px;
+  flex: 1;
+  max-width: 48px;
+  background: var(--hatch);
+  color: #b4b9ad;
+  margin-left: auto;
+}
+.ef .reader .directory button.line.is-current {
+  box-shadow: inset 4px 0 var(--ef-ink);
+}
+.ef .article .options .line {
+  border-top: 1px solid var(--ef-rule);
+}
+.ef .article .options .line:not(.is-current, .correct, .incorrect) {
+  background: #f0f2eb;
+}
+.ef .article .options .line:not(.is-current, .correct, .incorrect) > b {
+  background: white;
+  border-left: 2px solid #979d90;
+}
+.ef .article .options .line + .line {
+  margin-top: 5px;
+}
+
+.ef .article .options .line:has(.status:not(:empty)) .status {
+  font-weight: 700;
+}
+.ef .article .options .line.correct .status {
+  color: #345c2a;
+}
+.ef .article .options .line.incorrect .status {
+  color: #913d29;
+}
+.ef .article .result:has(.result-stamp) {
+  border-left: 3px solid #913d29;
+}
+.ef .article .result:has(.result-stamp.pass) {
+  border-left-color: #345c2a;
+}
+.ef .article .result-stamp {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #913d29;
+  font-size: 16px;
+}
+.ef .article .result-stamp.pass {
+  color: #345c2a;
+}
+.ef .result-stamp::before {
+  content: '×';
+  background: #913d29;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+}
+.ef .result-stamp.pass::before {
+  content: '✓';
+  background: #345c2a;
+}
+.ef .question-pane .nav-buttons {
+  background: #eef0e9;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ef
+    .article
+    .options
+    .line:enabled:not(.is-current, .correct, .incorrect):hover {
+    background: #e3e7d9;
+  }
+  .ef
+    .article
+    .options
+    .line:enabled:not(.is-current, .correct, .incorrect):hover
+    > b {
+    background: var(--ef-ink);
+    color: white;
+  }
+}
+
+.ef .exam-position b {
+  display: inline-block;
+  background: var(--ef-ink);
+  color: white;
+  padding: 4px 7px;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.ef .reader .chapter-id {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--ef-rule);
+}
+.ef .reader .chapter-id strong {
+  font-stretch: 125%;
+  font-weight: 800;
+}
+.ef .reader .chapter-id::after {
+  max-width: 80px;
+}
+.ef .reader .reading-body h3 {
+  border-top: 1px solid #bdc2b5;
+}
+.ef .reader .reading-body .page-ref {
+  background: var(--ef-ink);
+  color: white;
+  padding: 3px 7px;
+  line-height: 1.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ef .study .result-stamp:before {
+    animation: recall-stem 0.14s var(--ef-snap);
+  }
+}
+/* Fixed-size question keys keep a short paper from stretching the last row. */
+.ef .question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 44px);
+  gap: 6px;
+  align-content: start;
+  justify-content: start;
+}
+.ef .question-grid button {
+  width: 44px;
+  height: 44px;
+  padding: 0 2px 0 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+  font: 700 15px/1 var(--ef-font-ui);
+  font-variant-numeric: tabular-nums;
+  clip-path: var(--cut);
+  cursor: pointer;
+}
+.ef
+  .question-grid
+  button:not(.right, .wrong, .partial, .pending, .excluded, .blank) {
+  background: var(--ef-chip);
+  color: var(--ef-ink);
+}
+.ef .question-grid .saved {
+  box-shadow: inset 0 -4px #858a7b;
+}
+.ef .question-grid button:is(.go, .chosen),
+.ef .numbers button[aria-current='true']:not(.right, .wrong) {
+  background: var(--ef-signal);
+}
+.ef .question-grid button.right {
+  background: #cce9cf;
+  color: #184f2b;
+}
+.ef .question-grid button.wrong {
+  background: #ffd6ce;
+  color: #8b2616;
+}
+.ef .question-grid button.partial {
+  background: #ffe6a8;
+  color: #724600;
+}
+.ef .question-grid button.pending {
+  background: #d1e6ff;
+  color: #1d497f;
+}
+.ef .question-grid button.excluded {
+  background: #f1edf5;
+  color: #60536e;
+}
+.ef .question-grid button[aria-current='true'] {
+  box-shadow: inset 0 -3px var(--ef-ink);
+  font-weight: 850;
+}
+.ef .question-grid button:focus-visible {
+  outline: 2px dashed var(--ef-ink);
+  outline-offset: -5px;
+}
+@media (hover: hover) {
+  .ef .question-grid button:enabled:hover {
+    filter: brightness(0.93);
+  }
+}
+.ef .instrument-caption strong,
+.ef .exam-position b {
+  clip-path: var(--cut);
+}

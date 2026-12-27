@@ -1,0 +1,26 @@
+name: recall_mobile
+description: RE:CALL mobile student workspace
+publish_to: none
+version: 0.1.7+8
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_markdown_plus: ^1.1.0
+  flutter_math_fork: ^0.7.4
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/NotoSansSC.ttf
+    - family: Saira
+      fonts:
+        - asset: assets/Saira.ttf

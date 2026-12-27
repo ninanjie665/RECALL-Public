@@ -1,0 +1,538 @@
+/* The shell owns height only while answering. Reading routes use page scroll. */
+.ef .mast {
+  position: sticky;
+  top: 0;
+  z-index: 55;
+}
+.ef:has(.course, .exam-page) .bar {
+  min-height: 54px;
+}
+.ef:has(.course, .exam-page) .wrap {
+  width: min(96%, 1500px);
+}
+.ef main.wrap:has(.course, .exam-page) {
+  padding-block: 10px 32px;
+}
+.ef .course {
+  gap: 10px;
+}
+.ef .course .course-head {
+  position: sticky;
+  top: 55px;
+  z-index: 18;
+  background: #fff;
+  display: grid;
+  gap: 6px;
+  padding-block: 4px;
+  min-width: 0;
+}
+.ef .course .course-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.course .subject-info > div {
+  display: none;
+}
+.course .subject-info,
+.course .selectors {
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: start;
+}
+.course .selectors {
+  flex: 1;
+}
+.ef .course .course-tools select {
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  min-height: 40px;
+  padding: 5px 10px;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.course .subject-info {
+  width: min(26%, 300px);
+}
+.ef .course .selectors select {
+  flex: 0 1 420px;
+}
+.ef .course .selectors a {
+  flex: none;
+  margin-left: auto;
+  padding: 6px 12px;
+  min-height: 38px;
+}
+.ef .course .rail.chapters {
+  padding: 0;
+  flex-wrap: nowrap;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.ef .course .rail.chapters a {
+  min-height: 40px;
+  flex: none;
+}
+.ef:has(.workbench),
+html:has(.workbench) {
+  overflow: hidden;
+}
+#app:has(.workbench) {
+  height: var(--vh, 100dvh);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#app:has(.workbench) > .mast {
+  flex: none;
+}
+.ef main.wrap:has(.workbench),
+.ef .course:has(.workbench) {
+  min-height: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-block: 0;
+}
+.course:has(.workbench) .course-head {
+  flex: none;
+  position: static;
+}
+.ef .study.workbench,
+.ef .study.paired.workbench {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: clamp(210px, 19vw, 280px) minmax(0, 1fr) auto;
+  gap: 12px;
+}
+.ef .workbench .question-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.ef .workbench .article {
+  overflow: auto;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(14px, 1.6vw, 26px);
+  gap: 14px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.ef .workbench .nav-buttons {
+  flex: none;
+  margin: 0;
+  background: var(--ef-panel);
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ef-rule);
+  gap: 4px;
+  flex-wrap: nowrap;
+  font-size: 14px;
+}
+.ef .workbench .nav-buttons button {
+  min-height: 44px;
+  padding: 8px 14px;
+}
+.ef .workbench .directory {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  gap: 8px;
+  padding: 12px;
+}
+.ef .workbench .directory > * {
+  flex: none;
+}
+.ef .workbench .directory .numbers {
+  flex: 1;
+  min-height: 92px;
+  max-height: none;
+  align-content: start;
+  overscroll-behavior: contain;
+}
+.workbench .directory h3 {
+  display: none;
+}
+.ef .workbench .assistant:not(.sheet) {
+  height: 100%;
+  min-height: 0;
+  top: 0;
+}
+@media (max-width: 1040px) {
+  .ef .study.workbench,
+  .ef .study.paired.workbench {
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+  }
+  .ef .study.workbench .directory {
+    display: none;
+  }
+  .ef .study.workbench .directory.expanded {
+    display: grid;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(100%, 380px);
+    z-index: 16;
+    background: var(--ef-panel);
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto minmax(90px, 1fr) auto;
+    box-shadow: 0 8px 30px #16161630;
+  }
+  .ef .study.workbench .directory > :not(select) {
+    grid-column: 1/-1;
+  }
+  .ef .study.workbench .directory .expand {
+    display: flex;
+  }
+}
+@media (max-width: 760px) {
+  .ef:has(.course, .exam-page) .bar nav {
+    position: static;
+    padding: 0;
+    border: 0;
+    gap: 6px;
+  }
+  .ef:has(.course, .exam-page) .bar nav a {
+    font-size: 12px;
+    white-space: nowrap;
+    padding: 8px clamp(3px, calc(7vw - 19px), 10px);
+  }
+  .ef:has(.course, .exam-page) .bar nav small {
+    display: none;
+  }
+  .ef:has(.course, .exam-page) .bar {
+    min-height: 46px;
+    gap: 6px;
+  }
+  .ef:has(.course, .exam-page) .brand {
+    font-size: 16px;
+    gap: 2px;
+  }
+  .ef:has(.course, .exam-page) .account,
+  .ef:has(.course, .exam-page) .account summary {
+    min-width: 0;
+    flex-wrap: nowrap;
+  }
+  .ef:has(.course, .exam-page) .account summary svg {
+    flex: none;
+  }
+  .ef:has(.course, .exam-page) .account b {
+    min-width: 0;
+    max-width: 17vw;
+  }
+  .ef .course .course-head {
+    top: 47px;
+    gap: 4px;
+  }
+  .ef .course .course-tools {
+    gap: 6px;
+  }
+  .ef .course .subject-info {
+    width: 39%;
+  }
+  .ef .course .course-tools select {
+    padding: 4px;
+    font-size: 13px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .ef .course .selectors {
+    gap: 6px;
+  }
+  .ef .course .selectors a {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .ef .course .rail.chapters a {
+    min-height: 36px;
+    padding: 6px 9px;
+  }
+  .ef .course {
+    gap: 5px;
+  }
+  .ef .workbench .nav-buttons {
+    padding-inline: 6px;
+  }
+  .ef .workbench .nav-buttons button {
+    font-size: 14px;
+    padding: 8px;
+    gap: 3px;
+  }
+  .ef .workbench .article {
+    scrollbar-gutter: auto;
+  }
+}
+
+#assistant-switch:empty {
+  display: none;
+}
+#assistant-switch {
+  flex: none;
+}
+
+html:has(.assistant:modal) {
+  overflow: hidden;
+}
+.ef .study.workbench:not(:has(dialog[open])) {
+  grid-template-columns: clamp(210px, 19vw, 280px) minmax(0, 1fr);
+}
+@media (max-width: 1040px) {
+  .ef .study.workbench:not(:has(dialog[open])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Documents use natural page scroll, including their original sources. */
+.course {
+  --course-top: 164px;
+}
+.ef .course :is(.reader, .study:not(.workbench)) {
+  grid-template-columns: clamp(200px, 17vw, 255px) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+}
+.ef .course :is(.reader, .study:not(.workbench)):not(:has(dialog[open])) {
+  grid-template-columns: clamp(200px, 17vw, 255px) minmax(0, 1fr);
+}
+.ef .course :is(.reader, .study:not(.workbench)) .directory {
+  position: sticky;
+  top: var(--course-top);
+  max-height: calc(100dvh - var(--course-top) - 10px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ef .course .study:not(.workbench) .directory {
+  display: flex;
+  flex-direction: column;
+}
+.ef .course .study:not(.workbench) .numbers {
+  max-height: none;
+  min-height: 120px;
+}
+.course .question-pane {
+  min-width: 0;
+}
+.ef
+  .course
+  :is(.reading-body, .study:not(.workbench) .question-pane, .materials) {
+  width: 100%;
+  max-width: 880px;
+  justify-self: center;
+  min-width: 0;
+}
+.ef .course .study:not(.workbench) .nav-buttons {
+  padding: 16px 20px;
+  background: var(--ef-panel);
+}
+.ef .course .study:not(.workbench) .result {
+  padding: 16px 22px;
+}
+.ef .course .study:not(.workbench) .result > p:not(.muted) {
+  font-size: 17px;
+  line-height: 1.9;
+  margin-block: 12px;
+}
+.ef .course .reading-body h3 {
+  scroll-margin-top: var(--course-top);
+}
+.ef .course .reading-body .scroll,
+.ef .course .study:not(.workbench) .scroll.prose {
+  max-height: none;
+  overflow: visible;
+}
+.source-pages > div {
+  margin-block: 22px;
+}
+.source-pages p {
+  white-space: pre-wrap;
+}
+@media (max-width: 1040px) {
+  .ef .course :is(.reader, .study:not(.workbench)):not(:has(dialog[open])),
+  .ef .course :is(.reader, .study:not(.workbench)) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .ef .course :is(.reader, .study:not(.workbench)) .directory {
+    position: static;
+    display: grid;
+    max-height: none;
+    padding: 6px;
+  }
+  .ef .course .study:not(.workbench) .directory {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ef .study:not(.workbench) .directory > :not(select) {
+    grid-column: span 2;
+  }
+  .ef .study:not(.workbench) .directory:not(.expanded) > :not(.expand) {
+    display: none;
+  }
+  .ef .study:not(.workbench) .directory .expand {
+    display: flex;
+  }
+  .ef .course .study:not(.workbench) .numbers {
+    max-height: 35dvh;
+  }
+  .ef .course .reading-body {
+    padding: 16px;
+  }
+  .ef .course .study:not(.workbench) .result {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 760px) {
+  .course {
+    --course-top: 138px;
+  }
+  .ef .course .nav-buttons .ef-btn,
+  .ef .reader .section .ef-btn {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .ef .course .reading-body h2 {
+    font-size: 22px;
+  }
+  .ef .study:not(.workbench) .nav-buttons {
+    padding-inline: 8px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1040px) {
+  .ef .course .study.workbench:has(.assistant[open]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ef .course :is(.reader, .study:not(.workbench)):has(.assistant[open]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .ef .course :is(.reader, .study:not(.workbench)) .directory {
+    grid-column: 1;
+  }
+  .ef .course :is(.reader, .study:not(.workbench)) .assistant {
+    grid-area: 1/2/3/3;
+  }
+  .ef .course .selectors a {
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .ef .course .course-head {
+    position: sticky;
+  }
+  .ef .course:has(.workbench) .course-head {
+    position: static;
+  }
+  .ef .course:not(:has(.workbench)) .course-head {
+    z-index: 20;
+  }
+  .ef .workbench .article {
+    padding-bottom: 78px;
+  }
+  .ef .course:not(.practice) :is(.reader, .study) {
+    padding-bottom: 60px;
+  }
+}
+
+.ef:has(.course, .exam-page) .bar .account {
+  padding: 0;
+  border: 0;
+}
+.ef .course .article .options .line {
+  min-height: 48px;
+}
+.ef .course .selectors a {
+  white-space: nowrap;
+}
+.ef .course .selectors #assistant-switch {
+  min-width: 0;
+}
+.ef .course .course-tools {
+  width: 100%;
+  min-width: 0;
+}
+.ef .course .selectors select {
+  width: 0;
+}
+.ef .course .subject-info select {
+  max-width: 100%;
+}
+.ef .course .course-head .rail {
+  min-width: 0;
+}
+.ef .course .article :is(input, textarea),
+.ef .exam-page :is(input, textarea) {
+  scroll-margin-block: 20px;
+}
+.ef .workbench .nav-buttons .go,
+.ef .assistant form .go {
+  background: var(--ef-signal);
+  color: var(--ef-ink);
+}
+.ef .workbench .nav-buttons .go:disabled {
+  background: var(--ef-chip);
+}
+@media (max-width: 760px) {
+  .course .selectors #assistant-switch {
+    display: contents;
+  }
+  .ef .course .selectors select {
+    flex: 1;
+  }
+  .ef .course .selectors a {
+    min-height: 38px;
+  }
+  .ef .course .selectors {
+    gap: 5px;
+  }
+  .ef .course .subject-info {
+    flex: 0 0 40%;
+  }
+  .ef .course .study.workbench .directory.expanded {
+    height: 100%;
+    z-index: 25;
+  }
+  .ef .course .study.workbench .directory.expanded .numbers {
+    min-height: 70px;
+  }
+  .ef .workbench .article .options .line {
+    padding: 12px 8px;
+  }
+  .ef .workbench .article .options {
+    padding-bottom: 4px;
+  }
+  .ef .mast .account summary {
+    gap: 2px;
+  }
+}
+@media (max-height: 510px) {
+  .ef:has(.workbench) .mast {
+    display: none;
+  }
+  .ef .course:has(.workbench) .course-head {
+    top: 0;
+  }
+  .ef .workbench .nav-buttons {
+    padding-block: 2px calc(2px + env(safe-area-inset-bottom));
+  }
+  .ef .workbench .directory .numbers {
+    flex: none;
+    height: 135px;
+  }
+}
+
+.keyboard .ef .course:has(.workbench) .course-head,
+.keyboard .ef:has(.workbench) .mast {
+  display: none;
+}
+.keyboard .ef .course .ai-trigger {
+  visibility: hidden;
+}
+.keyboard .ef:has(.course:not(.practice)) .course-head {
+  position: static;
+}

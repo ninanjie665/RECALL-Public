@@ -1,0 +1,30 @@
+{
+  "name": "recall-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/saira": "^5.2.5",
+    "axios": "^1.11.0",
+    "katex": "^0.19.1",
+    "lucide-vue-next": "^0.525.0",
+    "markdown-it": "^15.2.1",
+    "pinia": "^3.0.3",
+    "vue": "^3.5.17",
+    "vue-router": "^4.5.1"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "playwright-core": "^1.55.0",
+    "prettier": "^3.10.2",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0",
+    "vue-tsc": "^3.0.5"
+  }
+}

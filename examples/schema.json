@@ -1,0 +1,460 @@
+{
+  "$defs": {
+    "Criterion": {
+      "additionalProperties": false,
+      "properties": {
+        "point": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Point",
+          "type": "string"
+        },
+        "points": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Points",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "point",
+        "points"
+      ],
+      "title": "Criterion",
+      "type": "object"
+    },
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "subject_id": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Subject Id",
+          "type": "integer"
+        },
+        "chapter_id": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Chapter Id",
+          "type": "string"
+        },
+        "chapter_title": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Chapter Title",
+          "type": "string"
+        },
+        "source_file_id": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Source File Id",
+          "type": "string"
+        },
+        "source_page": {
+          "minimum": 1,
+          "title": "Source Page",
+          "type": "integer"
+        },
+        "knowledge_point": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Knowledge Point",
+          "type": "string"
+        },
+        "original_definition": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Original Definition",
+          "type": "string"
+        },
+        "simplified_explanation": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Simplified Explanation",
+          "type": "string"
+        },
+        "importance_level": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Importance Level",
+          "type": "integer"
+        },
+        "difficulty_level": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Difficulty Level",
+          "type": "integer"
+        },
+        "keywords": {
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Keywords",
+          "type": "array"
+        },
+        "memory_method": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Memory Method",
+          "type": "string"
+        },
+        "related_questions": {
+          "items": {
+            "$ref": "#/$defs/Exercise"
+          },
+          "title": "Related Questions",
+          "type": "array"
+        },
+        "answer_reference": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Answer Reference",
+          "type": "string"
+        },
+        "generation_source": {
+          "enum": [
+            "codex_import",
+            "platform_ai",
+            "teacher_provided",
+            "manually_edited"
+          ],
+          "title": "Generation Source",
+          "type": "string"
+        },
+        "review_status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected",
+            "modified"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "evidence": {
+          "default": "material",
+          "enum": [
+            "teacher",
+            "material",
+            "inferred"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "related_points": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Related Points",
+          "type": "array"
+        },
+        "confusing_concepts": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Confusing Concepts",
+          "type": "array"
+        },
+        "formulas": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Formulas",
+          "type": "array"
+        },
+        "advice": {
+          "default": "",
+          "title": "Advice",
+          "type": "string"
+        },
+        "difficulty_notes": {
+          "default": "",
+          "title": "Difficulty Notes",
+          "type": "string"
+        },
+        "content_type": {
+          "default": "knowledge",
+          "enum": [
+            "knowledge",
+            "questions",
+            "other"
+          ],
+          "title": "Content Type",
+          "type": "string"
+        },
+        "source_section": {
+          "default": "",
+          "title": "Source Section",
+          "type": "string"
+        },
+        "source_question_number": {
+          "default": "",
+          "title": "Source Question Number",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "subject_id",
+        "chapter_id",
+        "chapter_title",
+        "source_file_id",
+        "source_page",
+        "knowledge_point",
+        "original_definition",
+        "simplified_explanation",
+        "importance_level",
+        "difficulty_level",
+        "keywords",
+        "memory_method",
+        "related_questions",
+        "answer_reference",
+        "generation_source",
+        "review_status"
+      ],
+      "title": "Entry",
+      "type": "object"
+    },
+    "Exercise": {
+      "additionalProperties": false,
+      "properties": {
+        "question": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "standard_answer": {
+          "default": "",
+          "maxLength": 16000,
+          "title": "Standard Answer",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "zh",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "kind": {
+          "default": "short",
+          "enum": [
+            "short",
+            "definition",
+            "essay",
+            "choice",
+            "multiple",
+            "boolean",
+            "matching",
+            "blank",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "options": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "scoring_rubric": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Criterion"
+          },
+          "title": "Scoring Rubric",
+          "type": "array"
+        },
+        "essential_keywords": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Essential Keywords",
+          "type": "array"
+        },
+        "answer_structure": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Answer Structure",
+          "type": "array"
+        },
+        "common_mistakes": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Common Mistakes",
+          "type": "array"
+        },
+        "memory_points": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Memory Points",
+          "type": "array"
+        },
+        "source_reference": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Source Reference",
+          "type": "string"
+        },
+        "chinese_help": {
+          "default": "",
+          "title": "Chinese Help",
+          "type": "string"
+        },
+        "origin": {
+          "default": "material",
+          "enum": [
+            "teacher",
+            "material",
+            "inferred"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "explanation": {
+          "default": "",
+          "title": "Explanation",
+          "type": "string"
+        },
+        "source_page": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Page"
+        },
+        "source_section": {
+          "default": "",
+          "title": "Source Section",
+          "type": "string"
+        },
+        "source_question_number": {
+          "default": "",
+          "title": "Source Question Number",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "difficulty": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Difficulty"
+        },
+        "related_concepts": {
+          "default": [],
+          "items": {
+            "maxLength": 16000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Related Concepts",
+          "type": "array"
+        },
+        "manually_edited": {
+          "default": false,
+          "title": "Manually Edited",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "question",
+        "language",
+        "source_reference"
+      ],
+      "title": "Exercise",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "maxItems": 500,
+      "title": "Items",
+      "type": "array"
+    },
+    "source_name": {
+      "maxLength": 16000,
+      "minLength": 1,
+      "title": "Source Name",
+      "type": "string"
+    },
+    "pages": {
+      "additionalProperties": {
+        "maxLength": 16000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Pages",
+      "type": "object"
+    }
+  },
+  "required": [
+    "items",
+    "source_name",
+    "pages"
+  ],
+  "title": "Package",
+  "type": "object"
+}
